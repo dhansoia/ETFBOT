@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>ETF Bot India — 70 ETFs Live</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#060c18;color:#f1f5f9;font-family:'DM Mono',monospace;}
+::-webkit-scrollbar{width:4px;height:4px;}::-webkit-scrollbar-track{background:#0a0f1e;}::-webkit-scrollbar-thumb{background:#1e2d4a;border-radius:4px;}
+@keyframes tape{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+tr:hover td{background:#0d1827!important;}
+input{font-family:'DM Mono',monospace;}
+</style>
+</head>
+<body><div id="root"></div>
+<script type="text/babel">
+const {useState,useEffect,useMemo}=React;
+const API="http://localhost:5000/api",R=30000;
+const INR=n=>n==null?"--":`Rs.${Number(n).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})}`;
+const PCT=n=>n==null?"--":`${n>0?"+":""}${Number(n).toFixed(2)}%`;
+const PC=n=>n==null?"#94a3b8":n>=0?"#22d3a5":"#f87171";
+const S=t=>(t||"").replace(/\.(NS|BO)$/,"");
+const SC={"Broad Market":"#6366f1","Momentum":"#f97316","Quality":"#8b5cf6","Value":"#f59e0b","Low Volatility":"#06b6d4","Multi-Factor":"#ec4899","Mid Cap":"#3b82f6","Small Cap":"#10b981","Banking":"#2563eb","Finance":"#1d4ed8","Technology":"#22d3ee","Auto":"#f59e0b","Healthcare":"#a78bfa","FMCG":"#34d399","Metals":"#9ca3af","Energy":"#fb923c","Infrastructure":"#6ee7b7","Commodities":"#fbbf24","PSU":"#fb923c","Thematic":"#e879f9","International":"#f472b6","Gold":"#fbbf24","Silver":"#94a3b8"};
+const gc=s=>SC[s]||"#6366f1";
+
+function useAPI(path,fb){
+  const[data,setData]=useState(fb),[loading,setL]=useState(true),[offline,setOff]=useState(false);
+  const go=()=>fetch(API+path).then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{setData(d);setL(false);setOff(false);}).catch(()=>{setL(false);setOff(true);});
+  useEffect(()=>{go();const t=setInterval(go,R);return()=>clearInterval(t);},[]);
+  return{data,loading,offline};
+}
+
+const Spin=()=><span style={{display:"inline-block",width:14,height:14,border:"2px solid #1e2d4a",borderTop:"2px solid #6366f1",borderRadius:"50%",animation:"spin 0.7s linear infinite",verticalAlign:"middle"}}/>;
+
+function Banner({show}){
+  if(!show)return null;
+  return<div style={{background:"#7f1d1d",color:"#fca5a5",padding:"10px 24px",fontSize:12,display:"flex",gap:16,alignItems:"center",flexWrap:"wrap"}}>
+    <b>API OFFLINE</b>
+    <span>In your Bot folder, run: <code style={{background:"rgba(0,0,0,0.3)",padding:"2px 8px",borderRadius:3}}>python server.py</code> — then refresh this page.</span>
+  </div>;
+}
+
+function Tape({holdings}){
+  const items=holdings.length?holdings.map(h=>({t:S(h.ticker),v:PCT(h.pnl_pct),p:h.pnl_pct>=0})):
+    ["NIFTYBEES","GOLDBEES","BANKBEES","ITBEES","MON100","CPSEETF","SILVERBEES","PHARMABEES"].map(t=>({t,v:"--",p:true}));
+  const rep=[...items,...items,...items,...items];
+  return<div style={{overflow:"hidden",background:"#0a0f1e",borderBottom:"1px solid #1e2d4a",padding:"5px 0"}}>
+    <div style={{display:"flex",gap:"44px",animation:"tape 40s linear infinite",whiteSpace:"nowrap",width:"max-content"}}>
+      {rep.map((x,i)=><span key={i} style={{fontSize:11,color:x.p?"#22d3a5":"#f87171",letterSpacing:"0.05em"}}>{x.t} <b>{x.v}</b></span>)}
+    </div>
+  </div>;
+}
+
+function Clock({paper}){
+  const[t,setT]=useState(new Date());
+  useEffect(()=>{const i=setInterval(()=>setT(new Date()),1000);return()=>clearInterval(i);},[]);
+  const ist=new Date(t.toLocaleString("en-US",{timeZone:"Asia/Kolkata"}));
+  const h=ist.getHours(),m=ist.getMinutes(),wd=ist.getDay();
+  const open=h>=9&&(h<15||(h===15&&m<=30))&&wd>0&&wd<6;
+  return<div style={{display:"flex",alignItems:"center",gap:10,flexWrap:"wrap"}}>
+    <div style={{width:8,height:8,borderRadius:"50%",background:open?"#22d3a5":"#f87171",boxShadow:open?"0 0 8px #22d3a5":"0 0 8px #f87171",animation:"pulse 2s infinite"}}/>
+    <span style={{fontSize:12,color:"#94a3b8"}}>NSE {open?"OPEN":"CLOSED"}</span>
+    <span style={{fontSize:12,color:"#e2e8f0"}}>{ist.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",second:"2-digit"})} IST</span>
+    <span style={{fontSize:10,background:paper?"#f59e0b22":"#22d3a522",color:paper?"#f59e0b":"#22d3a5",padding:"3px 10px",borderRadius:20}}>{paper?"PAPER":"LIVE"}</span>
+  </div>;
+}
+
+function Card({label,value,sub,accent="#6366f1",loading}){
+  return<div style={{background:"linear-gradient(135deg,#0f1729,#111c35)",border:"1px solid #1e2d4a",borderRadius:12,padding:"18px 20px",position:"relative",overflow:"hidden"}}>
+    <div style={{position:"absolute",top:0,left:0,width:3,height:"100%",background:accent,borderRadius:"12px 0 0 12px"}}/>
+    <div style={{fontSize:10,color:"#64748b",textTransform:"uppercase",letterSpacing:"0.12em",marginBottom:8}}>{label}</div>
+    <div style={{fontSize:20,fontWeight:700,color:"#f1f5f9",fontFamily:"'Syne',sans-serif",lineHeight:1.1,minHeight:26}}>{loading?<Spin/>:value}</div>
+    {sub&&<div style={{fontSize:11,color:"#64748b",marginTop:5}}>{sub}</div>}
+  </div>;
+}
+
+function Holdings({holdings,loading}){
+  const[q,setQ]=useState("");
+  const list=useMemo(()=>q?holdings.filter(h=>h.ticker.toLowerCase().includes(q.toLowerCase())||h.sector.toLowerCase().includes(q.toLowerCase())):holdings,[holdings,q]);
+  return<div style={{background:"#0d1526",border:"1px solid #1e2d4a",borderRadius:12,overflow:"hidden"}}>
+    <div style={{padding:"14px 18px",borderBottom:"1px solid #1e2d4a",display:"flex",justifyContent:"space-between",alignItems:"center",gap:10,flexWrap:"wrap"}}>
+      <div style={{display:"flex",alignItems:"center",gap:10}}>
+        <span style={{fontFamily:"'Syne',sans-serif",fontWeight:700,color:"#f1f5f9",fontSize:14}}>Live Holdings</span>
+        {loading&&<Spin/>}
+        <span style={{fontSize:10,color:"#475569",background:"#1e2d4a",padding:"2px 9px",borderRadius:20}}>{holdings.length} positions</span>
+      </div>
+      <input value={q} onChange={e=>setQ(e.target.value)} placeholder="filter..." style={{background:"#111c35",border:"1px solid #1e2d4a",borderRadius:6,padding:"5px 10px",fontSize:11,color:"#94a3b8",outline:"none",width:180}}/>
+    </div>
+    {list.length===0?<div style={{padding:36,textAlign:"center",color:"#334155",fontSize:13}}>{loading?"Loading...":"No positions. Run the bot to start trading."}</div>
+    :<div style={{overflowX:"auto"}}><table style={{width:"100%",borderCollapse:"collapse"}}>
+      <thead><tr style={{background:"#080e1c"}}>{["ETF","Sector","Qty","Avg","CMP","Value","P&L","Avg Rnds","Status"].map(h=><th key={h} style={{padding:"9px 13px",textAlign:"left",fontSize:10,color:"#475569",letterSpacing:"0.07em",textTransform:"uppercase",fontWeight:400,whiteSpace:"nowrap"}}>{h}</th>)}</tr></thead>
+      <tbody>{list.map(h=>{
+        const drop=h.last_buy?((h.last_buy-h.cmp)/h.last_buy)*100:0;
+        const avg=drop>=2.5&&h.avg_count<3,tgt=h.pnl_pct>=5,stp=h.pnl_pct<=-15;
+        return<tr key={h.ticker} style={{borderTop:"1px solid #0a0f1e"}}>
+          <td style={{padding:"11px 13px"}}><div style={{fontWeight:700,color:"#f1f5f9",fontFamily:"'Syne',sans-serif",fontSize:13}}>{S(h.ticker)}</div><div style={{fontSize:10,color:"#475569",marginTop:2,maxWidth:160,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{h.name}</div></td>
+          <td style={{padding:"11px 13px"}}><span style={{fontSize:10,background:`${gc(h.sector)}22`,color:gc(h.sector),padding:"2px 7px",borderRadius:4,whiteSpace:"nowrap"}}>{h.sector}</span></td>
+          <td style={{padding:"11px 13px",fontSize:13,color:"#94a3b8"}}>{h.qty}</td>
+          <td style={{padding:"11px 13px",fontSize:12,color:"#94a3b8",whiteSpace:"nowrap"}}>{INR(h.avg_price)}</td>
+          <td style={{padding:"11px 13px",fontSize:13,color:"#e2e8f0",fontWeight:600,whiteSpace:"nowrap"}}>{INR(h.cmp)}</td>
+          <td style={{padding:"11px 13px",fontSize:12,color:"#94a3b8",whiteSpace:"nowrap"}}>{INR(h.value)}</td>
+          <td style={{padding:"11px 13px",whiteSpace:"nowrap"}}><span style={{color:PC(h.pnl),fontSize:13,fontWeight:600}}>{INR(h.pnl)}</span><span style={{display:"block",fontSize:10,color:PC(h.pnl),opacity:0.8}}>{PCT(h.pnl_pct)}</span></td>
+          <td style={{padding:"11px 13px",textAlign:"center"}}>{[0,1,2].map(j=><span key={j} style={{display:"inline-block",width:7,height:7,borderRadius:"50%",background:j<h.avg_count?"#f59e0b":"#1e2d4a",marginRight:2}}/>)}</td>
+          <td style={{padding:"11px 13px",whiteSpace:"nowrap"}}>
+            {stp&&<span style={{display:"block",fontSize:10,background:"#f8717122",color:"#f87171",padding:"2px 7px",borderRadius:4,marginBottom:2}}>NEAR STOP</span>}
+            {tgt&&<span style={{display:"block",fontSize:10,background:"#22d3a522",color:"#22d3a5",padding:"2px 7px",borderRadius:4,marginBottom:2}}>NEAR TARGET</span>}
+            {avg&&<span style={{display:"block",fontSize:10,background:"#f59e0b22",color:"#f59e0b",padding:"2px 7px",borderRadius:4}}>AVG SIGNAL</span>}
+            {!stp&&!tgt&&!avg&&<span style={{fontSize:10,color:"#334155"}}>--</span>}
+          </td>
+        </tr>;})}
+      </tbody>
+    </table></div>}
+  </div>;
+}
+
+function Rankings({ranked,loading}){
+  const[q,setQ]=useState(""),[all,setAll]=useState(false);
+  const SIG={BUY:{bg:"#22d3a522",c:"#22d3a5"},WATCH:{bg:"#f59e0b22",c:"#f59e0b"},HOLD:{bg:"#6366f122",c:"#818cf8"},HELD:{bg:"#1e2d4a",c:"#475569"}};
+  const filtered=ranked.filter(e=>!q||e.ticker.toLowerCase().includes(q.toLowerCase())||e.sector.toLowerCase().includes(q.toLowerCase()));
+  const shown=all?filtered:filtered.slice(0,20);
+  return<div style={{background:"#0d1526",border:"1px solid #1e2d4a",borderRadius:12,overflow:"hidden"}}>
+    <div style={{padding:"14px 18px",borderBottom:"1px solid #1e2d4a",display:"flex",justifyContent:"space-between",alignItems:"center",gap:10,flexWrap:"wrap"}}>
+      <div style={{display:"flex",alignItems:"center",gap:10}}>
+        <span style={{fontFamily:"'Syne',sans-serif",fontWeight:700,color:"#f1f5f9",fontSize:14}}>20-DMA Rankings</span>
+        {loading&&<Spin/>}
+        <span style={{fontSize:10,color:"#475569"}}>{ranked.length} ETFs ranked</span>
+      </div>
+      <input value={q} onChange={e=>setQ(e.target.value)} placeholder="filter..." style={{background:"#111c35",border:"1px solid #1e2d4a",borderRadius:6,padding:"5px 10px",fontSize:11,color:"#94a3b8",outline:"none",width:160}}/>
+    </div>
+    {shown.length===0?<div style={{padding:36,textAlign:"center",color:"#334155",fontSize:13}}>{loading?"Computing...":"No data — run the bot first."}</div>
+    :shown.map(e=>{const s=SIG[e.signal]||SIG.HOLD;return(
+      <div key={e.ticker} style={{display:"flex",alignItems:"center",gap:12,padding:"10px 18px",borderBottom:"1px solid #0a0f1e"}}>
+        <span style={{fontSize:11,color:"#334155",minWidth:28,textAlign:"right"}}>#{e.rank}</span>
+        <div style={{flex:1,minWidth:0}}>
+          <div style={{fontWeight:700,color:"#f1f5f9",fontFamily:"'Syne',sans-serif",fontSize:13}}>{S(e.ticker)}</div>
+          <div style={{fontSize:10,color:"#475569",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{e.name}</div>
+          <span style={{fontSize:9,background:`${gc(e.sector)}22`,color:gc(e.sector),padding:"1px 6px",borderRadius:3,display:"inline-block",marginTop:2}}>{e.sector}</span>
+        </div>
+        <div style={{textAlign:"right",minWidth:110}}>
+          <div style={{fontSize:13,color:"#e2e8f0",fontWeight:600}}>{INR(e.cmp)}</div>
+          <div style={{fontSize:10,color:"#64748b"}}>DMA {INR(e.dma20)}</div>
+          <div style={{fontSize:11,color:e.dev>0?"#f87171":"#22d3a5",fontWeight:600}}>{PCT(e.dev)}</div>
+        </div>
+        <span style={{fontSize:10,background:s.bg,color:s.c,padding:"3px 9px",borderRadius:4,minWidth:50,textAlign:"center"}}>{e.signal}</span>
+      </div>);})}
+    {!all&&filtered.length>20&&<div style={{textAlign:"center",padding:"12px"}}>
+      <button onClick={()=>setAll(true)} style={{background:"#1e2d4a",color:"#94a3b8",border:"none",padding:"6px 18px",borderRadius:6,cursor:"pointer",fontSize:11}}>Show all {filtered.length} ETFs</button>
+    </div>}
+  </div>;
+}
+
+function Trades({trades,loading}){
+  return<div style={{background:"#0d1526",border:"1px solid #1e2d4a",borderRadius:12,overflow:"hidden"}}>
+    <div style={{padding:"14px 18px",borderBottom:"1px solid #1e2d4a",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+      <span style={{fontFamily:"'Syne',sans-serif",fontWeight:700,color:"#f1f5f9",fontSize:14}}>Trade History</span>
+      {loading&&<Spin/>}
+    </div>
+    {trades.length===0?<div style={{padding:36,textAlign:"center",color:"#334155",fontSize:13}}>{loading?"Loading...":"No completed trades yet."}</div>
+    :<div style={{overflowX:"auto"}}><table style={{width:"100%",borderCollapse:"collapse"}}>
+      <thead><tr style={{background:"#080e1c"}}>{["Date","ETF","Qty","Buy","Sell","P&L","Reason"].map(h=><th key={h} style={{padding:"9px 13px",textAlign:"left",fontSize:10,color:"#475569",letterSpacing:"0.07em",textTransform:"uppercase",fontWeight:400,whiteSpace:"nowrap"}}>{h}</th>)}</tr></thead>
+      <tbody>{trades.map((t,i)=><tr key={i} style={{borderTop:"1px solid #0a0f1e"}}>
+        <td style={{padding:"10px 13px",fontSize:11,color:"#475569",whiteSpace:"nowrap"}}>{(t.sell_date||"").slice(0,10)}</td>
+        <td style={{padding:"10px 13px",fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:13,color:"#f1f5f9"}}>{S(t.ticker)}</td>
+        <td style={{padding:"10px 13px",fontSize:12,color:"#94a3b8"}}>{t.quantity}</td>
+        <td style={{padding:"10px 13px",fontSize:12,color:"#94a3b8",whiteSpace:"nowrap"}}>{INR(t.avg_buy_price||t.buy_price)}</td>
+        <td style={{padding:"10px 13px",fontSize:12,color:"#94a3b8",whiteSpace:"nowrap"}}>{INR(t.sell_price)}</td>
+        <td style={{padding:"10px 13px",whiteSpace:"nowrap"}}><span style={{fontSize:13,color:PC(t.pnl),fontWeight:600}}>{INR(t.pnl)}</span><span style={{display:"block",fontSize:10,color:PC(t.pnl),opacity:0.8}}>{PCT(t.pnl_pct)}</span></td>
+        <td style={{padding:"10px 13px"}}><span style={{fontSize:10,color:t.sell_reason==="CATASTROPHE_STOP"?"#f87171":t.sell_reason&&t.sell_reason.includes("PROFIT")?"#22d3a5":"#818cf8"}}>{(t.sell_reason||"").replace("_"," ")}</span></td>
+      </tr>)}</tbody>
+    </table></div>}
+  </div>;
+}
+
+function Activity({alerts,loading}){
+  const C={BUY:"#22d3a5",PROFIT:"#6366f1",AVG:"#f59e0b",SELL:"#f87171",INFO:"#475569"};
+  return<div style={{background:"#0d1526",border:"1px solid #1e2d4a",borderRadius:12,overflow:"hidden"}}>
+    <div style={{padding:"14px 18px",borderBottom:"1px solid #1e2d4a",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+      <span style={{fontFamily:"'Syne',sans-serif",fontWeight:700,color:"#f1f5f9",fontSize:14}}>Bot Activity</span>
+      {loading&&<Spin/>}
+    </div>
+    {alerts.length===0?<div style={{padding:28,textAlign:"center",color:"#334155",fontSize:12}}>{loading?"Loading...":"No activity yet. Run the bot."}</div>
+    :alerts.map((a,i)=><div key={i} style={{display:"flex",gap:12,padding:"10px 18px",borderBottom:i<alerts.length-1?"1px solid #0a0f1e":"none",alignItems:"flex-start"}}>
+      <span style={{color:C[a.type]||"#475569",fontSize:12,flexShrink:0,marginTop:2}}>{">"}</span>
+      <div style={{flex:1}}><div style={{fontSize:12,color:"#94a3b8",lineHeight:1.5}}>{a.msg}</div><div style={{fontSize:10,color:"#334155",marginTop:2}}>{a.time}</div></div>
+      <span style={{fontSize:9,background:`${C[a.type]||"#475569"}22`,color:C[a.type]||"#475569",padding:"2px 6px",borderRadius:3,flexShrink:0}}>{a.type}</span>
+    </div>)}
+  </div>;
+}
+
+function Donut({holdings,sectors}){
+  const[hov,setHov]=useState(null);
+  const useSec=sectors&&sectors.length>0;
+  const raw=useSec?sectors.map(s=>({key:s.sector,label:s.sector,pct:s.pct/100,sector:s.sector})):
+    (()=>{const tot=holdings.reduce((s,h)=>s+(h.value||0),0);return holdings.map(h=>({key:h.ticker,label:S(h.ticker),pct:(h.value||0)/tot,sector:h.sector}))})();
+  if(!raw.length)return<div style={{background:"#0d1526",border:"1px solid #1e2d4a",borderRadius:12,padding:24,textAlign:"center",color:"#334155",fontSize:12}}>No holdings to display</div>;
+  let a=-90;
+  const slices=raw.map(s=>{const deg=s.pct*360,st=a;a+=deg;return{...s,s:st,e:a};});
+  const pt=(cx,cy,r,d)=>({x:cx+r*Math.cos(d*Math.PI/180),y:cy+r*Math.sin(d*Math.PI/180)});
+  const cx=90,cy=90,ro=72,ri=48;
+  const total=useSec?sectors.reduce((t,s)=>t+s.value,0):holdings.reduce((s,h)=>s+(h.value||0),0);
+  return<div style={{background:"#0d1526",border:"1px solid #1e2d4a",borderRadius:12,padding:"18px 20px"}}>
+    <div style={{fontFamily:"'Syne',sans-serif",fontWeight:700,color:"#f1f5f9",fontSize:14,marginBottom:14}}>{useSec?"Sector Allocation":"Portfolio Allocation"}</div>
+    <div style={{display:"flex",alignItems:"center",gap:18}}>
+      <svg width={180} height={180} style={{flexShrink:0}}>
+        {slices.map(s=>{
+          if(s.e-s.s<0.5)return null;
+          const sP=pt(cx,cy,ro,s.s),eP=pt(cx,cy,ro,s.e),sI=pt(cx,cy,ri,s.s),eI=pt(cx,cy,ri,s.e);
+          const lg=s.e-s.s>180?1:0,col=gc(s.sector);
+          return<path key={s.key} d={`M ${sI.x} ${sI.y} L ${sP.x} ${sP.y} A ${ro} ${ro} 0 ${lg} 1 ${eP.x} ${eP.y} L ${eI.x} ${eI.y} A ${ri} ${ri} 0 ${lg} 0 ${sI.x} ${sI.y} Z`}
+            fill={col} opacity={hov===s.key?1:0.72} style={{cursor:"pointer",transition:"opacity 0.12s"}}
+            onMouseEnter={()=>setHov(s.key)} onMouseLeave={()=>setHov(null)}/>;
+        })}
+        <text x={cx} y={cy-8} textAnchor="middle" fill="#64748b" fontSize="9" fontFamily="monospace">INVESTED</text>
+        <text x={cx} y={cy+8} textAnchor="middle" fill="#f1f5f9" fontSize="11" fontFamily="sans-serif" fontWeight="700">{hov?hov.replace(".NS",""):`Rs.${(total/1000).toFixed(1)}K`}</text>
+        {hov&&<text x={cx} y={cy+24} textAnchor="middle" fill="#22d3a5" fontSize="11" fontFamily="monospace">{PCT((slices.find(s=>s.key===hov)?.pct||0)*100)}</text>}
+      </svg>
+      <div style={{flex:1,overflowY:"auto",maxHeight:180}}>
+        {slices.map(s=><div key={s.key} style={{display:"flex",alignItems:"center",gap:7,marginBottom:6,cursor:"pointer",opacity:hov&&hov!==s.key?0.3:1,transition:"opacity 0.12s"}} onMouseEnter={()=>setHov(s.key)} onMouseLeave={()=>setHov(null)}>
+          <div style={{width:7,height:7,borderRadius:"50%",background:gc(s.sector),flexShrink:0}}/>
+          <span style={{fontSize:10,color:"#94a3b8",flex:1,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{s.label}</span>
+          <span style={{fontSize:10,color:"#64748b"}}>{(s.pct*100).toFixed(1)}%</span>
+        </div>)}
+      </div>
+    </div>
+  </div>;
+}
+
+function App(){
+  const[tab,setTab]=useState("overview");
+  const{data:sum,loading:sL,offline}=useAPI("/summary",{});
+  const{data:hld,loading:hL}=useAPI("/holdings",[]);
+  const{data:rnk,loading:rL}=useAPI("/rankings",[]);
+  const{data:trd,loading:tL}=useAPI("/trades",[]);
+  const{data:alt,loading:aL}=useAPI("/alerts",[]);
+  const{data:sec}=useAPI("/sectors",[]);
+  const{data:st}=useAPI("/status",{paper_mode:true,etfs_cached:0,cache_date:null});
+  const tabs=["overview","holdings","rankings","history"];
+  return<div style={{minHeight:"100vh",background:"#060c18",animation:"fadeUp 0.35s ease"}}>
+    <div style={{background:"#080e1c",borderBottom:"1px solid #1e2d4a",padding:"0 20px"}}>
+      <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",minHeight:52,flexWrap:"wrap",gap:8,paddingTop:6,paddingBottom:6}}>
+        <div style={{display:"flex",alignItems:"center",gap:12}}>
+          <div style={{width:30,height:30,background:"linear-gradient(135deg,#6366f1,#22d3a5)",borderRadius:8,display:"flex",alignItems:"center",justifyContent:"center",fontWeight:800,color:"white",fontSize:13,fontFamily:"'Syne',sans-serif"}}>E</div>
+          <div>
+            <div style={{fontFamily:"'Syne',sans-serif",fontWeight:800,fontSize:15,color:"#f1f5f9",letterSpacing:"-0.02em"}}>ETF BOT <span style={{color:"#6366f1"}}>INDIA</span></div>
+            <div style={{fontSize:9,color:"#334155",letterSpacing:"0.1em"}}>NSE DIRECT API | {st.etfs_cached||0}/70 ETFs | {st.cache_date||"no cache"}</div>
+          </div>
+        </div>
+        <Clock paper={st.paper_mode!==false}/>
+      </div>
+      <div style={{display:"flex"}}>
+        {tabs.map(t=><button key={t} onClick={()=>setTab(t)} style={{background:"none",border:"none",padding:"8px 16px",fontFamily:"'DM Mono',monospace",fontSize:11,letterSpacing:"0.08em",textTransform:"uppercase",color:tab===t?"#f1f5f9":"#334155",borderBottom:tab===t?"2px solid #6366f1":"2px solid transparent",cursor:"pointer"}}>{t}</button>)}
+      </div>
+    </div>
+    <Banner show={offline}/>
+    <Tape holdings={hld}/>
+    <div style={{padding:"18px 20px",maxWidth:1500,margin:"0 auto"}}>
+      {tab==="overview"&&<>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(155px,1fr))",gap:12,marginBottom:14}}>
+          <Card label="Portfolio Value" value={INR(sum.total_value)} sub={`${sum.positions||0} positions`} accent="#6366f1" loading={sL}/>
+          <Card label="Unrealized P&L"  value={INR(sum.total_pnl)}   sub={PCT(sum.pnl_pct)}                accent={(sum.total_pnl||0)>=0?"#22d3a5":"#f87171"} loading={sL}/>
+          <Card label="Realized P&L"   value={INR(sum.realized_pnl)} sub={`${sum.wins||0}W / ${(sum.total_trades||0)-(sum.wins||0)}L`} accent="#f59e0b" loading={sL}/>
+          <Card label="Win Rate"       value={sum.win_rate!=null?`${sum.win_rate}%`:"--"} sub={`${sum.total_trades||0} trades`} accent="#22d3a5" loading={sL}/>
+          <Card label="Universe"       value="70 ETFs" sub="NSE | 20-DMA ranking" accent="#8b5cf6"/>
+        </div>
+        <div style={{marginBottom:14}}><Holdings holdings={hld} loading={hL}/></div>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",gap:14}}>
+          <Donut holdings={hld} sectors={sec}/>
+          <Activity alerts={alt} loading={aL}/>
+        </div>
+      </>}
+      {tab==="holdings"&&<Holdings holdings={hld} loading={hL}/>}
+      {tab==="rankings"&&<Rankings ranked={rnk} loading={rL}/>}
+      {tab==="history"&&<Trades trades={trd} loading={tL}/>}
+    </div>
+    <div style={{textAlign:"center",padding:"8px",fontSize:10,color:"#111c35"}}>auto-refresh {R/1000}s | NSE India direct API | no Yahoo Finance rate limits</div>
+  </div>;
+}
+
+ReactDOM.render(<App/>,document.getElementById("root"));
+</script></body></html>

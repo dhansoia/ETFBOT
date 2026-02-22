@@ -1,0 +1,154 @@
+2026-02-22 12:24:22 | INFO     | etf_bot | ============================================================
+2026-02-22 12:24:22 | INFO     | etf_bot |   ETF BOT INDIA | PAPER | 2026-02-22 12:24:22 IST
+2026-02-22 12:24:22 | INFO     | etf_bot |   Stooq+Bhavcopy | Rs.50,000/trade | Max 10 positions
+2026-02-22 12:24:22 | INFO     | etf_bot | ============================================================
+2026-02-22 12:24:22 | INFO     | etf_bot | [1/5] Fetching ETF market data (Stooq + NSE Bhavcopy) ...
+2026-02-22 12:24:22 | INFO     | etf_bot |       Creating ETF universe CSV ...
+2026-02-22 12:26:02 | INFO     | etf_bot |       Data ready for 58 ETFs.
+2026-02-22 12:26:02 | INFO     | etf_bot | [2/5] Computing 20-DMA rankings ...
+2026-02-22 12:26:02 | INFO     | etf_bot |       Ranked 58 ETFs. Top-5 buys:
+2026-02-22 12:26:02 | INFO     | etf_bot |         #1 ITBEES            CMP=Rs.   35.40  DMA=Rs.   39.29  Dev=  -9.91%
+2026-02-22 12:26:02 | INFO     | etf_bot |         #2 SILVERBEES        CMP=Rs.  236.50  DMA=Rs.  254.41  Dev=  -7.04%
+2026-02-22 12:26:02 | INFO     | etf_bot |         #3 MAFANG            CMP=Rs.  153.70  DMA=Rs.  159.84  Dev=  -3.84%
+2026-02-22 12:26:02 | INFO     | etf_bot |         #4 MAHKTECH          CMP=Rs.   24.99  DMA=Rs.   25.60  Dev=  -2.40%
+2026-02-22 12:26:02 | INFO     | etf_bot |         #5 MON100            CMP=Rs.  226.18  DMA=Rs.  230.57  Dev=  -1.90%
+2026-02-22 12:26:02 | INFO     | etf_bot | [3/5] Generating buy/sell signals ...
+2026-02-22 12:26:02 | INFO     | etf_bot |       No exits triggered.
+2026-02-22 12:26:02 | CRITICAL | etf_bot | Pipeline crashed: decide_buy_target() takes from 2 to 3 positional arguments but 4 were given
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\Bot\main.py", line 130, in run_pipeline
+    sells, buy_ticker  = step_signals(ranked, market_data, holdings, log)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\Desktop\Bot\main.py", line 77, in step_signals
+    buy_ticker, buy_reason = decide_buy_target(ranked, holdings, TOP_N, MAX_HOLD)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: decide_buy_target() takes from 2 to 3 positional arguments but 4 were given
+2026-02-22 12:32:10 | INFO     | etf_bot | ============================================================
+2026-02-22 12:32:10 | INFO     | etf_bot |   ETF BOT INDIA | PAPER | 2026-02-22 12:32:10 IST
+2026-02-22 12:32:10 | INFO     | etf_bot |   Stooq+Bhavcopy | Rs.50,000/trade | Max 10 positions
+2026-02-22 12:32:10 | INFO     | etf_bot | ============================================================
+2026-02-22 12:32:10 | INFO     | etf_bot | [1/5] Fetching ETF market data (Stooq + NSE Bhavcopy) ...
+2026-02-22 12:32:10 | INFO     | etf_bot |       Data ready for 58 ETFs.
+2026-02-22 12:32:10 | INFO     | etf_bot | [2/5] Computing 20-DMA rankings ...
+2026-02-22 12:32:10 | INFO     | etf_bot |       Ranked 58 ETFs. Top-5 buys:
+2026-02-22 12:32:10 | INFO     | etf_bot |         #1 ITBEES            CMP=Rs.   35.40  DMA=Rs.   39.29  Dev=  -9.91%
+2026-02-22 12:32:10 | INFO     | etf_bot |         #2 SILVERBEES        CMP=Rs.  236.50  DMA=Rs.  254.41  Dev=  -7.04%
+2026-02-22 12:32:10 | INFO     | etf_bot |         #3 MAFANG            CMP=Rs.  153.70  DMA=Rs.  159.84  Dev=  -3.84%
+2026-02-22 12:32:10 | INFO     | etf_bot |         #4 MAHKTECH          CMP=Rs.   24.99  DMA=Rs.   25.60  Dev=  -2.40%
+2026-02-22 12:32:10 | INFO     | etf_bot |         #5 MON100            CMP=Rs.  226.18  DMA=Rs.  230.57  Dev=  -1.90%
+2026-02-22 12:32:10 | INFO     | etf_bot | [3/5] Generating buy/sell signals ...
+2026-02-22 12:32:10 | INFO     | etf_bot |       No exits triggered.
+2026-02-22 12:32:10 | CRITICAL | etf_bot | Pipeline crashed: decide_buy_target() takes from 2 to 3 positional arguments but 4 were given
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\Bot\main.py", line 130, in run_pipeline
+    sells, buy_ticker  = step_signals(ranked, market_data, holdings, log)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\Desktop\Bot\main.py", line 77, in step_signals
+    buy_ticker, buy_reason = decide_buy_target(ranked, holdings, TOP_N, MAX_HOLD)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: decide_buy_target() takes from 2 to 3 positional arguments but 4 were given
+2026-02-22 13:01:46 | INFO     | etf_bot | ============================================================
+2026-02-22 13:01:46 | INFO     | etf_bot |   ETF BOT INDIA | PAPER | 2026-02-22 13:01:46 IST
+2026-02-22 13:01:46 | INFO     | etf_bot |   Stooq+Bhavcopy | Rs.50,000/trade | Max 10 positions
+2026-02-22 13:01:46 | INFO     | etf_bot | ============================================================
+2026-02-22 13:01:46 | INFO     | etf_bot | [1/5] Fetching ETF market data (Stooq + NSE Bhavcopy) ...
+2026-02-22 13:01:46 | INFO     | etf_bot |       Data ready for 58 ETFs.
+2026-02-22 13:01:46 | INFO     | etf_bot | [2/5] Computing 20-DMA rankings ...
+2026-02-22 13:01:46 | INFO     | etf_bot |       Ranked 58 ETFs. Top-5 buys:
+2026-02-22 13:01:46 | INFO     | etf_bot |         #1 ITBEES            CMP=Rs.   35.40  DMA=Rs.   39.29  Dev=  -9.91%
+2026-02-22 13:01:46 | INFO     | etf_bot |         #2 SILVERBEES        CMP=Rs.  236.50  DMA=Rs.  254.41  Dev=  -7.04%
+2026-02-22 13:01:46 | INFO     | etf_bot |         #3 MAFANG            CMP=Rs.  153.70  DMA=Rs.  159.84  Dev=  -3.84%
+2026-02-22 13:01:46 | INFO     | etf_bot |         #4 MAHKTECH          CMP=Rs.   24.99  DMA=Rs.   25.60  Dev=  -2.40%
+2026-02-22 13:01:46 | INFO     | etf_bot |         #5 MON100            CMP=Rs.  226.18  DMA=Rs.  230.57  Dev=  -1.90%
+2026-02-22 13:01:46 | INFO     | etf_bot | [3/5] Generating buy/sell signals ...
+2026-02-22 13:01:46 | INFO     | etf_bot |       No exits triggered.
+2026-02-22 13:01:46 | CRITICAL | etf_bot | Pipeline crashed: decide_buy_target() takes from 2 to 3 positional arguments but 4 were given
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\Bot\main.py", line 130, in run_pipeline
+    sells, buy_ticker  = step_signals(ranked, market_data, holdings, log)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\Desktop\Bot\main.py", line 77, in step_signals
+    buy_ticker, buy_reason = decide_buy_target(ranked, holdings, TOP_N, MAX_HOLD)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: decide_buy_target() takes from 2 to 3 positional arguments but 4 were given
+2026-02-22 13:13:22 | INFO     | etf_bot | ============================================================
+2026-02-22 13:13:22 | INFO     | etf_bot |   ETF BOT INDIA | PAPER | 2026-02-22 13:13:22 IST
+2026-02-22 13:13:22 | INFO     | etf_bot |   Stooq+Bhavcopy | Rs.50,000/trade | Max 10 positions
+2026-02-22 13:13:22 | INFO     | etf_bot | ============================================================
+2026-02-22 13:13:22 | INFO     | etf_bot | [1/5] Fetching ETF market data (Stooq + NSE Bhavcopy) ...
+2026-02-22 13:13:22 | INFO     | etf_bot |       Data ready for 58 ETFs.
+2026-02-22 13:13:22 | INFO     | etf_bot | [2/5] Computing 20-DMA rankings ...
+2026-02-22 13:13:22 | INFO     | etf_bot |       Ranked 58 ETFs. Top-5 buys:
+2026-02-22 13:13:22 | INFO     | etf_bot |         #1 ITBEES            CMP=Rs.   35.40  DMA=Rs.   39.29  Dev=  -9.91%
+2026-02-22 13:13:22 | INFO     | etf_bot |         #2 SILVERBEES        CMP=Rs.  236.50  DMA=Rs.  254.41  Dev=  -7.04%
+2026-02-22 13:13:22 | INFO     | etf_bot |         #3 MAFANG            CMP=Rs.  153.70  DMA=Rs.  159.84  Dev=  -3.84%
+2026-02-22 13:13:22 | INFO     | etf_bot |         #4 MAHKTECH          CMP=Rs.   24.99  DMA=Rs.   25.60  Dev=  -2.40%
+2026-02-22 13:13:22 | INFO     | etf_bot |         #5 MON100            CMP=Rs.  226.18  DMA=Rs.  230.57  Dev=  -1.90%
+2026-02-22 13:13:22 | INFO     | etf_bot | [3/5] Generating buy/sell signals ...
+2026-02-22 13:13:22 | INFO     | etf_bot |       No exits triggered.
+2026-02-22 13:13:22 | INFO     | etf_bot |       BUY:  ITBEES.NS  TOP_RANKED_SIGNAL
+2026-02-22 13:13:22 | INFO     | etf_bot | [4/5] Placing orders ...
+2026-02-22 13:13:22 | INFO     | etf_bot |       [OK] BUY  ITBEES x1412 @ Rs.35.40  Total=Rs.49,985
+2026-02-22 13:13:22 | INFO     | etf_bot | [5/5] Summary:
+2026-02-22 13:13:22 | CRITICAL | etf_bot | Pipeline crashed: no such table: completed_trades
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\Bot\main.py", line 146, in run_pipeline
+    print_summary()
+  File "C:\Users\dell\Desktop\Bot\utils\trade_log.py", line 81, in print_summary
+    trades = get_trade_history(db_path=db_path)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\Desktop\Bot\utils\trade_log.py", line 74, in get_trade_history
+    rows = conn.execute(query, params).fetchall()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: completed_trades
+2026-02-22 13:21:45 | INFO     | etf_bot | ============================================================
+2026-02-22 13:21:45 | INFO     | etf_bot |   ETF BOT INDIA | PAPER | 2026-02-22 13:21:45 IST
+2026-02-22 13:21:45 | INFO     | etf_bot |   Stooq+Bhavcopy | Rs.50,000/trade | Max 10 positions
+2026-02-22 13:21:45 | INFO     | etf_bot | ============================================================
+2026-02-22 13:21:45 | INFO     | etf_bot | [1/5] Fetching ETF market data (Stooq + NSE Bhavcopy) ...
+2026-02-22 13:21:45 | INFO     | etf_bot |       Data ready for 58 ETFs.
+2026-02-22 13:21:45 | INFO     | etf_bot | [2/5] Computing 20-DMA rankings ...
+2026-02-22 13:21:45 | INFO     | etf_bot |       Ranked 58 ETFs. Top-5 buys:
+2026-02-22 13:21:45 | INFO     | etf_bot |         #1 ITBEES            CMP=Rs.   35.40  DMA=Rs.   39.29  Dev=  -9.91%
+2026-02-22 13:21:45 | INFO     | etf_bot |         #2 SILVERBEES        CMP=Rs.  236.50  DMA=Rs.  254.41  Dev=  -7.04%
+2026-02-22 13:21:45 | INFO     | etf_bot |         #3 MAFANG            CMP=Rs.  153.70  DMA=Rs.  159.84  Dev=  -3.84%
+2026-02-22 13:21:45 | INFO     | etf_bot |         #4 MAHKTECH          CMP=Rs.   24.99  DMA=Rs.   25.60  Dev=  -2.40%
+2026-02-22 13:21:45 | INFO     | etf_bot |         #5 MON100            CMP=Rs.  226.18  DMA=Rs.  230.57  Dev=  -1.90%
+2026-02-22 13:21:45 | INFO     | etf_bot | [3/5] Generating buy/sell signals ...
+2026-02-22 13:21:45 | INFO     | etf_bot |       No exits triggered.
+2026-02-22 13:21:45 | CRITICAL | etf_bot | Pipeline crashed: string indices must be integers, not 'str'
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\Bot\main.py", line 140, in run_pipeline
+    sells, buy_ticker  = step_signals(ranked, market_data, holdings, log)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\Desktop\Bot\main.py", line 84, in step_signals
+    buy_ticker, buy_reason = decide_buy_target(ranked, holdings, TOP_N, MAX_HOLD)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\Desktop\Bot\main.py", line 37, in decide_buy_target
+    held_tickers = {h['ticker'] for h in holdings}
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\Desktop\Bot\main.py", line 37, in <setcomp>
+    held_tickers = {h['ticker'] for h in holdings}
+                    ~^^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+2026-02-22 13:24:14 | INFO     | etf_bot | ============================================================
+2026-02-22 13:24:14 | INFO     | etf_bot |   ETF BOT INDIA | PAPER | 2026-02-22 13:24:14 IST
+2026-02-22 13:24:14 | INFO     | etf_bot |   Stooq+Bhavcopy | Rs.50,000/trade | Max 10 positions
+2026-02-22 13:24:14 | INFO     | etf_bot | ============================================================
+2026-02-22 13:24:14 | INFO     | etf_bot | [1/5] Fetching ETF market data (Stooq + NSE Bhavcopy) ...
+2026-02-22 13:24:14 | INFO     | etf_bot |       Data ready for 58 ETFs.
+2026-02-22 13:24:14 | INFO     | etf_bot | [2/5] Computing 20-DMA rankings ...
+2026-02-22 13:24:14 | INFO     | etf_bot |       Ranked 58 ETFs. Top-5 buys:
+2026-02-22 13:24:14 | INFO     | etf_bot |         #1 ITBEES            CMP=Rs.   35.40  DMA=Rs.   39.29  Dev=  -9.91%
+2026-02-22 13:24:14 | INFO     | etf_bot |         #2 SILVERBEES        CMP=Rs.  236.50  DMA=Rs.  254.41  Dev=  -7.04%
+2026-02-22 13:24:14 | INFO     | etf_bot |         #3 MAFANG            CMP=Rs.  153.70  DMA=Rs.  159.84  Dev=  -3.84%
+2026-02-22 13:24:14 | INFO     | etf_bot |         #4 MAHKTECH          CMP=Rs.   24.99  DMA=Rs.   25.60  Dev=  -2.40%
+2026-02-22 13:24:14 | INFO     | etf_bot |         #5 MON100            CMP=Rs.  226.18  DMA=Rs.  230.57  Dev=  -1.90%
+2026-02-22 13:24:14 | INFO     | etf_bot | [3/5] Generating buy/sell signals ...
+2026-02-22 13:24:14 | INFO     | etf_bot |       No exits triggered.
+2026-02-22 13:24:14 | INFO     | etf_bot |       BUY:  SILVERBEES.NS  TOP_RANKED_SIGNAL
+2026-02-22 13:24:14 | INFO     | etf_bot | [4/5] Placing orders ...
+2026-02-22 13:24:14 | INFO     | etf_bot |       [OK] BUY  SILVERBEES x211 @ Rs.236.50  Total=Rs.49,902
+2026-02-22 13:24:14 | INFO     | etf_bot | [5/5] Summary:
+2026-02-22 13:24:14 | INFO     | etf_bot | [DONE] Pipeline complete.
+
