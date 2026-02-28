@@ -141,4 +141,4 @@ if __name__ == "__main__":
     print("  http://localhost:5000")
     print("  Open etf_dashboard.html in your browser")
     print("="*55)
-    app.run(debug=False, port=5000, host="0.0.0.0")
+    app.run(debug=False, port=5000, host="127.0.0.1")
